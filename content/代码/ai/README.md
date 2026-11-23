@@ -14,6 +14,7 @@ title: "ai"
 | [agent.md](agent.md) | Agent / LLM 原理笔记：提示词、工具调用、上下文管理 |
 | [vue3-ai.md](vue3-ai.md) | Vue3 项目里接 AI 的实践 |
 | [dsh可安装的插件.md](dsh可安装的插件.md) | DeepSeek Harness（DSH）插件清单与安装方式 |
+| [npx-skills.md](npx-skills.md) | skills CLI 命令与操作：安装、搜索、列出、更新、卸载，作用域与 Agent 路径 |
 | [_backup/](_backup/) | 重构前的 AGENTS.md 备份，仅留档，不再维护 |
 
 ## 约定

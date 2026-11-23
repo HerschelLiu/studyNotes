@@ -10,9 +10,9 @@ title: "学习笔记"
 | --- | --- | --- |
 | [前端](前端/README.md) | Vue / React / CSS / TS、工程化、组件库、hooks、小程序、移动端（Android / Flutter / 鸿蒙 / Electron / Cocos）、基础与技巧 | 308 |
 | [后端](后端/README.md) | Java、PHP、Node（Nest） | 6 |
-| [ai](ai/README.md) | Agent 协作规范（AGENTS.md 三层）、Vue3 + AI、DSH 插件 | 7 |
+| [ai](ai/README.md) | Agent 协作规范（AGENTS.md 三层）、Vue3 + AI、DSH 插件、skills CLI | 8 |
 | [工具](工具/README.md) | git、VSCode、终端、Markdown、自动化测试 | 35 |
-| [系统与运维](系统与运维/README.md) | Linux、macOS、Windows、Docker、云服务器、虚拟机、装机 | 22 |
+| [系统与运维](系统与运维/README.md) | Linux、macOS、Windows、Docker、云服务器、虚拟机、装机 | 23 |
 | [资源](资源/README.md) | 字体、SVG、好用应用、开源协议 | 3 |
 
 ## 分类规则

@@ -12,17 +12,17 @@ title: "学习笔记 · 全库索引"
 
 | 分类 | 文档数 | 入口 |
 | --- | --- | --- |
-| ai | 8 | [README](代码/ai/README.md) |
+| ai | 9 | [README](代码/ai/README.md) |
 | 前端 | 325 | [README](代码/前端/README.md) |
 | 后端 | 19 | [README](代码/后端/README.md) |
 | 工具 | 36 | [README](代码/工具/README.md) |
-| 系统与运维 | 23 | [README](代码/系统与运维/README.md) |
+| 系统与运维 | 24 | [README](代码/系统与运维/README.md) |
 | 资源 | 4 | [README](代码/资源/README.md) |
 
 ## 完整目录
 
-- [代码/](代码/README.md)（391 篇）
-  - [ai/](代码/ai/README.md)（8 篇）
+- [代码/](代码/README.md)（393 篇）
+  - [ai/](代码/ai/README.md)（9 篇）
     - **_backup/**（1 篇）
       - [AGENTS-2026-11-11-pre-restructure.md](代码/ai/_backup/AGENTS-2026-11-11-pre-restructure.md)
     - **docs/**（2 篇）
@@ -32,6 +32,7 @@ title: "学习笔记 · 全库索引"
     - [AGENTS.md](代码/ai/AGENTS.md)
     - [agent.md](代码/ai/agent.md)
     - [dsh可安装的插件.md](代码/ai/dsh可安装的插件.md)
+    - [npx-skills.md](代码/ai/npx-skills.md)
     - [vue3-ai.md](代码/ai/vue3-ai.md)
   - [前端/](代码/前端/README.md)（312 篇）
     - **Android/**（2 篇）
@@ -678,7 +679,7 @@ title: "学习笔记 · 全库索引"
     - **自动化测试/**（1 篇）
       - [appium+js.md](代码/工具/自动化测试/appium+js.md)
     - [常用命令行命名.md](代码/工具/常用命令行命名.md)
-  - [系统与运维/](代码/系统与运维/README.md)（23 篇）
+  - [系统与运维/](代码/系统与运维/README.md)（24 篇）
     - **docker/**（1 篇）
       - [docker.md](代码/系统与运维/docker/docker.md)
     - **linux/**（9 篇）
@@ -691,10 +692,11 @@ title: "学习笔记 · 全库索引"
       - [win10 linux子系统.md](代码/系统与运维/linux/win10%20linux子系统.md)
       - [文件.md](代码/系统与运维/linux/文件.md)
       - [问题及解决.md](代码/系统与运维/linux/问题及解决.md)
-    - **macOS/**（3 篇）
+    - **macOS/**（4 篇）
       - [MacOS 自带有Apatch服务器，本地服务器搭建.md](代码/系统与运维/macOS/MacOS%20自带有Apatch服务器，本地服务器搭建.md)
       - [brew.md](代码/系统与运维/macOS/brew.md)
       - [macOS使用技巧.md](代码/系统与运维/macOS/macOS使用技巧.md)
+      - [端口占用与结束进程.md](代码/系统与运维/macOS/端口占用与结束进程.md)
     - **windows/**（2 篇）
       - [windows terminal.md](代码/系统与运维/windows/windows%20terminal.md)
       - [设置小鹤双拼.md](代码/系统与运维/windows/设置小鹤双拼.md)

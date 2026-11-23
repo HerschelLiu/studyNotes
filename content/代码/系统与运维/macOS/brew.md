@@ -45,6 +45,95 @@ rm HomebrewUninstall.sh ; wget https://gitee.com/cunkai/HomebrewCN/raw/master/Ho
 
 > 参考：Homebrew 国内如何自动安装（Mac & Linux）<https://zhuanlan.zhihu.com/p/111014448>
 
+## 切换国内源（已装好 brew 之后）
+
+brew 的「源」分三层，换源是分别改这三处，**不需要重装**：
+
+| 层 | 作用 | 改哪里 |
+| --- | --- | --- |
+| brew 本体仓库 | `brew update` 更新 brew 自身 | git remote |
+| formula / cask 元数据 API | 查包名、版本、依赖 | `HOMEBREW_API_DOMAIN` |
+| bottle 预编译包 | `brew install` 下载的二进制 | `HOMEBREW_BOTTLE_DOMAIN` |
+
+> Homebrew 4.0 起默认走 API 模式，不再克隆 `homebrew-core` / `homebrew-cask`，所以新机器通常只需要配 API 和 bottle 两个变量。
+
+**1. 先看现在用的是哪的源**
+
+```bash
+brew config | grep -E "HOMEBREW_(API|BOTTLE)_DOMAIN"
+git -C "$(brew --repo)" remote -v
+```
+
+输出里出现 `tuna` / `ustc` / `aliyun` 就说明已经是国内源。
+
+**2. 换 brew 本体仓库**
+
+```bash
+git -C "$(brew --repo)" remote set-url origin https://mirrors.tuna.tsinghua.edu.cn/git/homebrew/brew.git
+```
+
+**3. 换 API 和 bottle**
+
+把下面几行追加到 `~/.zprofile`：
+
+```bash
+# Homebrew 国内源
+export HOMEBREW_API_DOMAIN="https://mirrors.tuna.tsinghua.edu.cn/homebrew-bottles/api"
+export HOMEBREW_BOTTLE_DOMAIN="https://mirrors.ustc.edu.cn/homebrew-bottles"
+export HOMEBREW_PIP_INDEX_URL="https://pypi.tuna.tsinghua.edu.cn/simple"
+```
+
+> 放 `~/.zprofile` 而不是 `~/.zshrc`：非交互 shell（脚本、CI）也需要这套变量。
+
+**4. 生效并验证**
+
+```bash
+source ~/.zprofile
+brew update
+```
+
+能正常列出可升级的包、且没有报错，就说明整条链路通了。
+
+**切回官方源**
+
+```bash
+git -C "$(brew --repo)" remote set-url origin https://github.com/Homebrew/brew.git
+```
+
+再把 `~/.zprofile` 里那三个 `HOMEBREW_*` 变量删掉即可。
+
+**老式 git tap 才需要的一步**
+
+如果当初用 `brew tap homebrew/core` 克隆过核心仓库，要单独换：
+
+```bash
+git -C "$(brew --repo homebrew/core)" remote set-url origin https://mirrors.tuna.tsinghua.edu.cn/git/homebrew/homebrew-core.git
+```
+
+判断方法：`ls "$(brew --repo)/Library/Taps/homebrew"`，里面没有 `homebrew-core`、`homebrew-cask` 就是 API 模式，跳过这步。
+
+> 镜像使用说明：<https://mirrors.tuna.tsinghua.edu.cn/help/homebrew/>
+
+## brew services（后台服务管理）
+
+`brew services` 来自 `homebrew-services` 这个 tap，作用是把 brew 安装的包（mysql、redis、nginx 等）注册成系统服务，交给 macOS 的 `launchctl` 托管，实现开机 / 登录自启。
+
+```bash
+brew services list            # 查看所有服务及状态
+brew services start mysql     # 启动，并设为登录自启
+brew services run mysql       # 只启动本次，不开机自启
+brew services restart mysql
+brew services stop mysql
+```
+
+`start` 会写一个 plist 到 `~/Library/LaunchAgents/homebrew.mxcl.mysql.plist`；命令前加 `sudo` 则写到 `/Library/LaunchDaemons`，属于开机就启动、不用登录的那种。
+
+这个 tap 本身也在 GitHub 上，可以顺手换成国内镜像：
+
+```bash
+git -C "$(brew --repo homebrew/services)" remote set-url origin https://mirrors.tuna.tsinghua.edu.cn/git/homebrew/homebrew-services.git
+```
+
 ## brew 有用工具
 
 ### fcrackzip（暴力破解 zip）
